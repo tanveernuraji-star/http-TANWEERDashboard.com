@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TANWEER Dashboard</title>
+<noscript><meta http-equiv="refresh" content="3; url=https://tanweer-dn-link.netlify.app/"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--night:#071a2b;--deep:#0d3350;--dawn:#ffb547;--glow:#ffe2a8;--mist:#b9d0e0}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Outfit,system-ui,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 24px;color:#fff;background:linear-gradient(180deg,var(--night),var(--deep)) fixed}
+  /* sunrise: "Tanweer" means illumination */
+  .sun{width:min(300px,75vw);aspect-ratio:2/1;overflow:hidden;position:relative;border-bottom:2px solid var(--dawn)}
+  .sun::before{content:"";position:absolute;left:25%;bottom:-50%;width:50%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--glow),var(--dawn));box-shadow:0 0 70px 24px #ffb54766;animation:rise 2s ease-out both}
+  h1{font-size:clamp(2.6rem,11vw,5rem);font-weight:700;letter-spacing:.02em;margin-top:28px}
+  p{color:var(--mist);font-weight:300;font-size:1.15rem;margin-top:6px}
+  .bar{width:min(300px,75vw);height:4px;border-radius:4px;background:#ffffff1f;margin:32px 0 28px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--dawn);transform-origin:left;animation:load 3s linear both}
+  a{color:var(--night);background:var(--dawn);text-decoration:none;font-weight:500;font-size:1.1rem;padding:14px 34px;border-radius:40px;transition:background .2s}
+  a:hover{background:var(--glow)}
+  a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  #clock{font-size:1.6rem;font-weight:500;margin-top:18px;font-variant-numeric:tabular-nums}
+  #net{margin:4px 0 0;font-size:1rem}
+  .off .bar i{animation:none;transform:scaleX(0)}
+  @keyframes rise{from{transform:translateY(60%);opacity:.3}}
+  @keyframes load{from{transform:scaleX(0)}}
+  @media (prefers-reduced-motion:reduce){.sun::before{animation:none}}
+</style>
+</head>
+<body>
+  <div class="sun" aria-hidden="true"></div>
+  <h1>TANWEER</h1>
+  <p id="msg" role="status">Opening your dashboard…</p>
+  <div id="clock"></div>
+  <p id="net" role="status"></p>
+  <div class="bar" aria-hidden="true"><i></i></div>
+  <a href="https://tanweer-dn-link.netlify.app/">Open dashboard now</a>
+  <script>
+  var URL_ = "https://tanweer-dn-link.netlify.app/", timer;
+  function tick(){document.getElementById("clock").textContent=new Date().toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",second:"2-digit"});}
+  function net(){
+    var on=navigator.onLine;
+    clearTimeout(timer);
+    document.body.classList.toggle("off",!on);
+    document.getElementById("net").textContent=on?"🟢 Online":"🔴 No internet connection";
+    document.getElementById("msg").textContent=on?"Opening your dashboard…":"Waiting for the connection to return…";
+    if(on) timer=setTimeout(function(){location.replace(URL_)},3000);
+  }
+  addEventListener("online",net); addEventListener("offline",net);
+  tick(); setInterval(tick,1000); net();
+</script>
+</body>
+</html>
